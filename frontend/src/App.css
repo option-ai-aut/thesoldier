@@ -1,0 +1,55 @@
+.app {
+  height: 100vh;
+  height: 100dvh;
+  min-height: -webkit-fill-available;
+}
+
+.app-layout {
+  display: flex;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--surface);
+  overflow: hidden;
+  transition: background 0.25s;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    max-width: none;
+  }
+
+  .app-layout .chat-list {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    z-index: 1;
+  }
+
+  .app-layout.chat-open .chat-list {
+    display: none;
+  }
+
+  .app-layout .chat-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  .app-layout:not(.chat-open) .chat-panel {
+    display: none;
+  }
+}
+
+.app .loading-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

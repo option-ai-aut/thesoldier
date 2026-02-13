@@ -1,0 +1,13 @@
+{
+  "name": "messenger",
+  "private": true,
+  "scripts": {
+    "test": "cd frontend && node test-app.mjs",
+    "tunnel": "cloudflared tunnel --url http://localhost:3001",
+    "host": "./start-with-tunnel.sh",
+    "build": "cd frontend && npm ci && npm run build && cd ../backend && rm -rf public && mkdir -p public && cp -r ../frontend/dist/* public && npm ci",
+    "start": "cd backend && NODE_ENV=production node server.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  }
+}
